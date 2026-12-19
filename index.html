@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAVID SURYA — Mobile, IoT &amp; Web App Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+    <!-- ==================== TOP HEADER ==================== -->
+    <header class="topbar">
+        <a href="#top" class="brand">
+            <span class="brand-main">DAVID</span>
+            <span class="brand-sub">SURYA*</span>
+        </a>
+
+        <nav class="nav-center" aria-label="Main navigation">
+            <a href="#work" data-en="WORK" data-id="KARYA">WORK</a>
+            <a href="#about" data-en="ABOUT" data-id="TENTANG">ABOUT</a>
+            <a href="#experience" data-en="PROJECTS" data-id="PROYEK">PROJECTS</a>
+            <a href="#contact" data-en="CONTACT" data-id="KONTAK">CONTACT</a>
+        </nav>
+
+        <div class="nav-actions">
+            <span class="clock" id="wibClock">PURWAKARTA --:-- WIB</span>
+
+            <div class="lang-switch" role="group" aria-label="Language switch">
+                <button class="lang-btn" id="btn-id" onclick="setLanguage('id')">ID</button>
+                <button class="lang-btn active" id="btn-en" onclick="setLanguage('en')">EN</button>
+            </div>
+
+            <button class="avail-pill" onclick="toggleSummary()">
+                <span class="dot"></span>
+                <span data-en="Available for work" data-id="Tersedia kerja">Available for work</span>
+            </button>
+
+            <a href="#contact" class="talk-btn">
+                <span data-en="LET'S TALK" data-id="HUBUNGI">LET'S TALK</span>
+                <span>↗</span>
+            </a>
+
+            <button class="menu-btn" onclick="toggleMenu()" aria-label="Open Menu">
+                <span data-en="MENU" data-id="MENU">MENU</span>
+                <span class="lines"><i></i><i></i></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== SUB HEADER STRIP ==================== -->
+    <div class="subbar">
+        <div class="sub-left">
+            <span class="dot"></span>
+            <span data-en="AVAILABLE FOR NEW PROJECTS" data-id="TERBUKA UNTUK PROYEK BARU">AVAILABLE FOR NEW PROJECTS</span>
+        </div>
+        <button class="sub-right" onclick="toggleSummary()">
+            <span data-en="RECRUITER? READ THE 30-SECOND SUMMARY ↗" data-id="REKRUTER? BACA RINGKASAN 30 DETIK ↗">RECRUITER? READ THE 30-SECOND SUMMARY ↗</span>
+        </button>
+    </div>
+
+    <!-- ==================== LEFT SOCIAL RAIL ==================== -->
+    <aside class="social-rail" aria-label="Social links">
+        <a href="https://github.com" target="_blank" rel="noreferrer" title="GitHub">GH</a>
+        <a href="https://linkedin.com" target="_blank" rel="noreferrer" title="LinkedIn">in</a>
+        <a href="#contact" title="Email">@</a>
+        <span class="rail-line"></span>
+    </aside>
+
+    <!-- ==================== FLOATING TERMINAL BUTTON ==================== -->
+    <button class="terminal-fab" onclick="toggleMenu()">
+        <span>❯_ TERMINAL</span>
+        <kbd>⌘K</kbd>
+    </button>
+
+    <!-- ==================== COMMAND / SEARCH DRAWER ==================== -->
+    <div class="overlay" id="menuOverlay" onclick="closeOnBackdrop(event, 'menuOverlay')">
+        <div class="modal-card">
+            <div class="modal-head">
+                <span class="mono">❯_ COMMAND &amp; SEARCH</span>
+                <button onclick="toggleMenu()">✕</button>
+            </div>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search Kotlin, Flutter, ESP32, MAPS-ASB, STT Wastukancana..." onkeyup="filterCards()">
+            <div class="modal-nav">
+                <a href="#work" onclick="toggleMenu()">01 / Selected Work</a>
+                <a href="#about" onclick="toggleMenu()">02 / About &amp; Stack</a>
+                <a href="#experience" onclick="toggleMenu()">03 / Experience &amp; KP</a>
+                <a href="#contact" onclick="toggleMenu()">04 / Contact</a>
+            </div>
+            <div class="search-results" id="searchResults">
+                <div class="res-item"><strong>MAPS-ASB</strong><span>Kotlin · Supabase · PT Metro Pearl Indonesia (Assembly)</span></div>
+                <div class="res-item"><strong>MonIQ</strong><span>Kotlin · Room DB · MPAndroidChart</span></div>
+                <div class="res-item"><strong>Smart Door Lock</strong><span>ESP32 · NodeMCU V3 · Fingerprint · Blynk Cloud</span></div>
+                <div class="res-item"><strong>Spidey AR</strong><span>Python · OpenCV · MediaPipe</span></div>
+                <div class="res-item"><strong>Education</strong><span>Teknik Informatika · STT Wastukancana</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 30-SECOND SUMMARY MODAL ==================== -->
+    <div class="overlay" id="summaryOverlay" onclick="closeOnBackdrop(event, 'summaryOverlay')">
+        <div class="modal-card">
+            <div class="modal-head">
+                <span class="mono">30-SECOND RECRUITER SUMMARY</span>
+                <button onclick="toggleSummary()">✕</button>
+            </div>
+            <p class="modal-copy" data-en="David Surya Dermawan (STT Wastukancana) builds Android apps (Kotlin, Room, Supabase), Flutter interfaces, ESP32 IoT hardware, and OpenCV/MediaPipe vision prototypes." data-id="David Surya Dermawan (STT Wastukancana) membangun aplikasi Android (Kotlin, Room, Supabase), antarmuka Flutter, hardware IoT ESP32, dan prototipe vision OpenCV/MediaPipe.">
+                David Surya Dermawan (STT Wastukancana) builds Android apps (Kotlin, Room, Supabase), Flutter interfaces, ESP32 IoT hardware, and OpenCV/MediaPipe vision prototypes.
+            </p>
+            <div class="summary-meta">
+                <div><small>KP / DEPLOYMENT</small><strong>MAPS-ASB</strong></div>
+                <div><small>LOCATION</small><strong>Purwakarta, ID</strong></div>
+            </div>
+            <a href="#contact" class="btn-lime full" onclick="toggleSummary()">START A PROJECT ↗</a>
+        </div>
+    </div>
+
+    <!-- ==================== HERO ==================== -->
+    <main class="shell">
+        <section class="hero">
+            <div class="hero-copy">
+                <h1 class="display-title">
+                    <span class="line-1" data-en="MOBILE &amp; WEB" data-id="MOBILE &amp; IOT">MOBILE &amp; WEB</span>
+                    <span class="line-2" data-en="APP DEVELOPER" data-id="APP ENGINEER">APP DEVELOPER</span>
+                </h1>
+
+                <div class="hero-bottom-row">
+                    <div class="hero-text-col">
+                        <p class="hero-lead" data-en="I build the apps you run on Android &amp; Flutter, connected ESP32 hardware, and computer vision tools. Fast, structured, and built for real workflows." data-id="Saya membangun aplikasi Android &amp; Flutter, hardware IoT ESP32 terhubung, serta tools computer vision. Cepat, terstruktur, dan siap dipakai di lapangan.">
+                            I build the apps you run on Android &amp; Flutter, connected ESP32 hardware, and computer vision tools. Fast, structured, and built for real workflows.
+                        </p>
+
+                        <div class="hero-note">
+                            <span class="check">✓</span>
+                            <span data-en="Production-minded. Every build prioritizes clean architecture, reliable data sync, and practical UI." data-id="Berorientasi produksi. Setiap sistem mengutamakan arsitektur rapi, sinkronisasi data aman, dan UI praktis.">
+                                Production-minded. Every build prioritizes clean architecture, reliable data sync, and practical UI.
+                            </span>
+                        </div>
+
+                        <div class="hero-cta">
+                            <a href="#work" class="btn-lime">
+                                <span data-en="SEE MY WORK" data-id="LIHAT KARYA">SEE MY WORK</span>
+                                <span>↗</span>
+                            </a>
+                            <a href="#contact" class="btn-ghost" data-en="START A PROJECT" data-id="MULAI PROYEK">START A PROJECT</a>
+                        </div>
+                    </div>
+
+                    <!-- Dotted Globe / Node Radar Card -->
+                    <div class="globe-panel">
+                        <div class="globe-caption">
+                            <span class="mono">TAP TO CONNECT WITH ME</span>
+                            <a href="https://github.com" target="_blank" rel="noreferrer" class="globe-chip">
+                                <span class="dot"></span>
+                                <span>See my code on GitHub ↗</span>
+                            </a>
+                        </div>
+                        <canvas id="globeCanvas" width="560" height="420" aria-label="Interactive dotted globe"></canvas>
+                        <a href="#work" class="globe-pin">
+                            <span class="pulse"></span>
+                            <span>MAPS-ASB · PT Metro Pearl Indonesia</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MARQUEE ==================== -->
+        <div class="marquee">
+            <div class="marquee-track">
+                <span>KOTLIN ANDROID</span><b>✦</b>
+                <span>FLUTTER &amp; DART</span><b>✦</b>
+                <span>SUPABASE</span><b>✦</b>
+                <span>ROOM DB</span><b>✦</b>
+                <span>ESP32 &amp; NODEMCU</span><b>✦</b>
+                <span>BLYNK CLOUD</span><b>✦</b>
+                <span>PYTHON OPENCV</span><b>✦</b>
+                <span>MEDIAPIPE</span><b>✦</b>
+                <span>KOTLIN ANDROID</span><b>✦</b>
+                <span>FLUTTER &amp; DART</span><b>✦</b>
+                <span>SUPABASE</span><b>✦</b>
+                <span>ROOM DB</span><b>✦</b>
+                <span>ESP32 &amp; NODEMCU</span><b>✦</b>
+                <span>BLYNK CLOUD</span><b>✦</b>
+                <span>PYTHON OPENCV</span><b>✦</b>
+                <span>MEDIAPIPE</span><b>✦</b>
+            </div>
+        </div>
+
+        <!-- ==================== SELECTED WORK ==================== -->
+        <section id="work" class="section">
+            <div class="sec-head">
+                <span class="mono accent">(01) / SELECTED WORK</span>
+                <span class="mono muted">FEATURED / 04</span>
+            </div>
+
+            <div class="work-grid">
+                <article class="card">
+                    <div class="card-top"><span class="mono">01 / ANDROID · KP</span><span class="tag-lime">FEATURED</span></div>
+                    <h3>MAPS-ASB</h3>
+                    <p data-en="Assembly production monitoring app for PT Metro Pearl Indonesia (Kotlin + Supabase, PO targets, line-stop logs, RBAC)." data-id="Aplikasi monitoring produksi Assembly untuk PT Metro Pearl Indonesia (Kotlin + Supabase, target PO, log line-stop, RBAC).">
+                        Assembly production monitoring app for PT Metro Pearl Indonesia (Kotlin + Supabase, PO targets, line-stop logs, RBAC).
+                    </p>
+                </article>
+                <article class="card">
+                    <div class="card-top"><span class="mono">02 / ANDROID</span><span class="tag-dim">ROOM</span></div>
+                    <h3>MonIQ Finance</h3>
+                    <p data-en="Offline-first personal finance app with Room database persistence and MPAndroidChart analytics." data-id="Aplikasi keuangan pribadi offline-first dengan Room database dan analitik MPAndroidChart.">
+                        Offline-first personal finance app with Room database persistence and MPAndroidChart analytics.
+                    </p>
+                </article>
+                <article class="card">
+                    <div class="card-top"><span class="mono">03 / IOT</span><span class="tag-dim">ESP32</span></div>
+                    <h3>Smart Door Lock</h3>
+                    <p data-en="Biometric fingerprint access control using ESP32/NodeMCU V3, relay, solenoid lock, I2C LCD, and Blynk Cloud." data-id="Kontrol akses sidik jari biometrik dengan ESP32/NodeMCU V3, relay, solenoid lock, LCD I2C, dan Blynk Cloud.">
+                        Biometric fingerprint access control using ESP32/NodeMCU V3, relay, solenoid lock, I2C LCD, and Blynk Cloud.
+                    </p>
+                </article>
+                <article class="card">
+                    <div class="card-top"><span class="mono">04 / VISION</span><span class="tag-dim">PYTHON</span></div>
+                    <h3>Spidey AR</h3>
+                    <p data-en="Real-time hand-tracking and webcam visual overlay built with OpenCV and MediaPipe." data-id="Hand-tracking dan overlay visual webcam real-time menggunakan OpenCV dan MediaPipe.">
+                        Real-time hand-tracking and webcam visual overlay built with OpenCV and MediaPipe.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== ABOUT & EXPERIENCE ==================== -->
+        <section id="about" class="section two-col">
+            <div>
+                <div class="sec-head"><span class="mono accent">(02) / ABOUT</span></div>
+                <h2 class="sec-title">DAVID SURYA DERMAWAN</h2>
+                <p class="copy" data-en="Informatics Engineering student at STT Wastukancana focused on mobile engineering, embedded IoT systems, computer vision, and Linux/Windows Server labs." data-id="Mahasiswa Teknik Informatika STT Wastukancana yang fokus pada mobile engineering, sistem IoT tertanam, computer vision, dan lab server Linux/Windows.">
+                    Informatics Engineering student at STT Wastukancana focused on mobile engineering, embedded IoT systems, computer vision, and Linux/Windows Server labs.
+                </p>
+            </div>
+            <div id="experience">
+                <div class="sec-head"><span class="mono accent">(03) / EXPERIENCE</span></div>
+                <div class="exp-list">
+                    <div class="exp-row"><span>2026</span><strong>PT Metro Pearl Indonesia — KP Assembly (MAPS-ASB)</strong></div>
+                    <div class="exp-row"><span>2026</span><strong>Lazatto Office Purwakarta — Data Security Observation</strong></div>
+                    <div class="exp-row"><span>2023–Now</span><strong>STT Wastukancana — Informatics Engineering</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTACT ==================== -->
+        <section id="contact" class="section contact-box">
+            <div>
+                <span class="mono accent">(04) / CONTACT</span>
+                <h2 class="sec-title">LET'S BUILD</h2>
+                <p class="copy">david@example.com · Purwakarta, West Java</p>
+            </div>
+            <form class="form-row" onsubmit="sendMail(event)">
+                <input id="fName" type="text" placeholder="Your name" required>
+                <input id="fMsg" type="text" placeholder="Project or role details..." required>
+                <button type="submit" class="btn-lime">SEND ↗</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- ==================== CUSTOM CURSOR ==================== -->
+    <div class="custom-cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="custom-cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+    <script>
+        function updateClock() {
+            const t = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false
+            }).format(new Date());
+            document.getElementById('wibClock').textContent = `PURWAKARTA ${t} WIB`;
+        }
+        updateClock();
+        setInterval(updateClock, 30000);
+
+        function setLanguage(lang) {
+            document.getElementById('btn-id').classList.toggle('active', lang === 'id');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.textContent = lang === 'id' ? el.getAttribute('data-id') : el.getAttribute('data-en');
+            });
+        }
+
+        function toggleMenu() {
+            document.getElementById('menuOverlay').classList.toggle('open');
+            const inp = document.getElementById('searchInput');
+            if (document.getElementById('menuOverlay').classList.contains('open')) setTimeout(() => inp.focus(), 60);
+        }
+        function toggleSummary() {
+            document.getElementById('summaryOverlay').classList.toggle('open');
+        }
+        function closeOnBackdrop(e, id) {
+            if (e.target.id === id) document.getElementById(id).classList.remove('open');
+        }
+        document.addEventListener('keydown', e => {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); toggleMenu(); }
+            if (e.key === 'Escape') {
+                document.getElementById('menuOverlay').classList.remove('open');
+                document.getElementById('summaryOverlay').classList.remove('open');
+            }
+        });
+
+        function filterCards() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('#searchResults .res-item').forEach(item => {
+                item.style.display = item.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
+            });
+        }
+
+        function sendMail(e) {
+            e.preventDefault();
+            const name = document.getElementById('fName').value.trim();
+            const msg = document.getElementById('fMsg').value.trim();
+            window.location.href = `mailto:david@example.com?subject=${encodeURIComponent('Inquiry from ' + name)}&body=${encodeURIComponent(msg)}`;
+        }
+
+        // Dotted Globe Canvas (large, sharp, interactive drag)
+        (function () {
+            const canvas = document.getElementById('globeCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const logicalW = 560, logicalH = 420;
+            canvas.width = logicalW * dpr;
+            canvas.height = logicalH * dpr;
+            ctx.scale(dpr, dpr);
+
+            let angle = 0.7;
+            let dragging = false;
+            let lastX = 0;
+
+            canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; });
+            window.addEventListener('pointerup', () => { dragging = false; });
+            window.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                angle += (e.clientX - lastX) * 0.45;
+                lastX = e.clientX;
+            });
+
+            const dots = [];
+            for (let lat = -76; lat <= 76; lat += 6.5) {
+                for (let lon = -180; lon < 180; lon += 7.5) {
+                    if ((Math.sin(lat * 0.085) + Math.cos(lon * 0.065)) > -0.32) dots.push({ lat, lon });
+                }
+            }
+
+            function draw() {
+                const cx = logicalW * 0.62;
+                const cy = logicalH * 1.08;
+                const r = logicalW * 0.68;
+                ctx.clearRect(0, 0, logicalW, logicalH);
+
+                const grad = ctx.createRadialGradient(cx, cy - r * 0.55, 16, cx, cy - r * 0.25, r * 1.05);
+                grad.addColorStop(0, 'rgba(168, 245, 36, 0.22)');
+                grad.addColorStop(0.55, 'rgba(168, 245, 36, 0.06)');
+                grad.addColorStop(1, 'rgba(5, 8, 6, 0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath(); ctx.arc(cx, cy, r * 1.05, 0, Math.PI * 2); ctx.fill();
+
+                dots.forEach(d => {
+                    const phi = (90 - d.lat) * Math.PI / 180;
+                    const theta = (d.lon + angle) * Math.PI / 180;
+                    const x = r * Math.sin(phi) * Math.cos(theta);
+                    const y = r * Math.cos(phi);
+                    const z = r * Math.sin(phi) * Math.sin(theta);
+                    if (z > -25) {
+                        const depth = Math.max(0.18, Math.min(0.92, (z + r) / (r * 1.85)));
+                        ctx.fillStyle = z > 55 ? `rgba(218, 255, 120, ${depth})` : `rgba(168, 245, 36, ${depth * 0.65})`;
+                        ctx.beginPath();
+                        ctx.arc(cx + x, cy - y, z > 55 ? 2.3 : 1.7, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+
+                if (!dragging) angle += 0.14;
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        // Custom Cursor (dot + smooth trailing ring)
+        (function () {
+            if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+            const dot = document.getElementById('cursorDot');
+            const ring = document.getElementById('cursorRing');
+            if (!dot || !ring) return;
+
+            let mouseX = -100, mouseY = -100;
+            let ringX = -100, ringY = -100;
+            let visible = false;
+
+            const hoverSelector = 'a, button, input, textarea, .card, .globe-panel, .avail-pill, .menu-btn, .talk-btn, .terminal-fab, .globe-chip, .globe-pin';
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+
+                if (!visible) {
+                    ringX = mouseX;
+                    ringY = mouseY;
+                    dot.style.opacity = '1';
+                    ring.style.opacity = '1';
+                    visible = true;
+                }
+            }, { passive: true });
+
+            document.addEventListener('mouseleave', () => {
+                visible = false;
+                dot.style.opacity = '0';
+                ring.style.opacity = '0';
+            });
+
+            document.addEventListener('mouseover', (e) => {
+                if (e.target.closest(hoverSelector)) {
+                    ring.classList.add('is-hover');
+                    dot.classList.add('is-hover');
+                }
+            });
+
+            document.addEventListener('mouseout', (e) => {
+                if (e.target.closest(hoverSelector)) {
+                    ring.classList.remove('is-hover');
+                    dot.classList.remove('is-hover');
+                }
+            });
+
+            window.addEventListener('mousedown', () => ring.classList.add('is-down'));
+            window.addEventListener('mouseup', () => ring.classList.remove('is-down'));
+
+            function animateRing() {
+                ringX += (mouseX - ringX) * 0.14;
+                ringY += (mouseY - ringY) * 0.14;
+                ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+                requestAnimationFrame(animateRing);
+            }
+            animateRing();
+        })();
+    </script>
+</body>
+</html>

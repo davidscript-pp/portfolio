@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAVID SURYA — Mobile, IoT &amp; Web App Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+    <!-- ==================== TOP HEADER ==================== -->
+    <header class="topbar">
+        <a href="#top" class="brand">
+            <span class="brand-main">DAVID</span>
+            <span class="brand-sub">SURYA*</span>
+        </a>
+
+        <nav class="nav-center" aria-label="Main navigation">
+            <a href="#about" data-en="ABOUT" data-id="TENTANG">ABOUT</a>
+            <a href="#work" data-en="WORK" data-id="KARYA">WORK</a>
+            <a href="#experience" data-en="PROJECTS" data-id="PROYEK">PROJECTS</a>
+            <a href="#contact" data-en="CONTACT" data-id="KONTAK">CONTACT</a>
+        </nav>
+
+        <div class="nav-actions">
+            <span class="clock" id="wibClock">PURWAKARTA --:-- WIB</span>
+
+            <div class="lang-switch" role="group" aria-label="Language switch">
+                <button class="lang-btn" id="btn-id" onclick="setLanguage('id')">ID</button>
+                <button class="lang-btn active" id="btn-en" onclick="setLanguage('en')">EN</button>
+            </div>
+
+            <button class="avail-pill" onclick="toggleSummary()">
+                <span class="dot"></span>
+                <span data-en="Available for work" data-id="Tersedia kerja">Available for work</span>
+            </button>
+
+            <a href="#contact" class="talk-btn">
+                <span data-en="LET'S TALK" data-id="HUBUNGI">LET'S TALK</span>
+                <span>↗</span>
+            </a>
+
+            <button class="menu-btn" onclick="toggleMenu()" aria-label="Open Menu">
+                <span data-en="MENU" data-id="MENU">MENU</span>
+                <span class="lines"><i></i><i></i></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== SUB HEADER STRIP ==================== -->
+    <div class="subbar">
+        <div class="sub-left">
+            <span class="dot"></span>
+            <span data-en="AVAILABLE FOR NEW PROJECTS" data-id="TERBUKA UNTUK PROYEK BARU">AVAILABLE FOR NEW PROJECTS</span>
+        </div>
+        <button class="sub-right" onclick="toggleSummary()">
+            <span data-en="RECRUITER? READ THE 30-SECOND SUMMARY ↗" data-id="REKRUTER? BACA RINGKASAN 30 DETIK ↗">RECRUITER? READ THE 30-SECOND SUMMARY ↗</span>
+        </button>
+    </div>
+
+    <!-- ==================== LEFT SOCIAL RAIL ==================== -->
+    <aside class="social-rail" aria-label="Social links">
+        <a href="https://github.com" target="_blank" rel="noreferrer" title="GitHub">GH</a>
+        <a href="https://linkedin.com" target="_blank" rel="noreferrer" title="LinkedIn">in</a>
+        <a href="#contact" title="Email">@</a>
+        <span class="rail-line"></span>
+    </aside>
+
+    <!-- ==================== FLOATING TERMINAL BUTTON ==================== -->
+    <button class="terminal-fab" onclick="toggleMenu()">
+        <span>❯_ TERMINAL</span>
+        <kbd>⌘K</kbd>
+    </button>
+
+    <!-- ==================== COMMAND / SEARCH DRAWER ==================== -->
+    <div class="overlay" id="menuOverlay" onclick="closeOnBackdrop(event, 'menuOverlay')">
+        <div class="modal-card">
+            <div class="modal-head">
+                <span class="mono">❯_ COMMAND &amp; SEARCH</span>
+                <button onclick="toggleMenu()">✕</button>
+            </div>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search Kotlin, Flutter, ESP32, MAPS-ASB, STT Wastukancana..." onkeyup="filterCards()">
+            <div class="modal-nav">
+                <a href="#about" onclick="toggleMenu()">01 / About &amp; Stack</a>
+                <a href="#work" onclick="toggleMenu()">02 / Selected Work</a>
+                <a href="#experience" onclick="toggleMenu()">03 / Experience &amp; KP</a>
+                <a href="#contact" onclick="toggleMenu()">04 / Contact</a>
+            </div>
+            <div class="search-results" id="searchResults">
+                <div class="res-item"><strong>MAPS-ASB</strong><span>Kotlin · Supabase · PT Metro Pearl Indonesia (Assembly)</span></div>
+                <div class="res-item"><strong>MonIQ</strong><span>Kotlin · Room DB · MPAndroidChart</span></div>
+                <div class="res-item"><strong>Smart Door Lock</strong><span>ESP32 · NodeMCU V3 · Fingerprint · Blynk Cloud</span></div>
+                <div class="res-item"><strong>Spidey AR</strong><span>Python · OpenCV · MediaPipe</span></div>
+                <div class="res-item"><strong>Education</strong><span>Teknik Informatika · STT Wastukancana</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 30-SECOND SUMMARY MODAL ==================== -->
+    <div class="overlay" id="summaryOverlay" onclick="closeOnBackdrop(event, 'summaryOverlay')">
+        <div class="modal-card">
+            <div class="modal-head">
+                <span class="mono">30-SECOND RECRUITER SUMMARY</span>
+                <button onclick="toggleSummary()">✕</button>
+            </div>
+            <p class="modal-copy" data-en="David Surya Dermawan (STT Wastukancana) builds Android apps (Kotlin, Room, Supabase), Flutter interfaces, ESP32 IoT hardware, and OpenCV/MediaPipe vision prototypes." data-id="David Surya Dermawan (STT Wastukancana) membangun aplikasi Android (Kotlin, Room, Supabase), antarmuka Flutter, hardware IoT ESP32, dan prototipe vision OpenCV/MediaPipe.">
+                David Surya Dermawan (STT Wastukancana) builds Android apps (Kotlin, Room, Supabase), Flutter interfaces, ESP32 IoT hardware, and OpenCV/MediaPipe vision prototypes.
+            </p>
+            <div class="summary-meta">
+                <div><small>KP / DEPLOYMENT</small><strong>MAPS-ASB</strong></div>
+                <div><small>LOCATION</small><strong>Purwakarta, ID</strong></div>
+            </div>
+            <a href="#contact" class="btn-lime full" onclick="toggleSummary()">START A PROJECT ↗</a>
+        </div>
+    </div>
+
+    <!-- ==================== HERO ==================== -->
+    <main class="shell">
+        <section class="hero">
+            <div class="hero-copy">
+                <h1 class="display-title">
+                    <span class="line-1" data-en="MOBILE &amp; WEB" data-id="MOBILE &amp; WEB">MOBILE &amp; WEB</span>
+                    <span class="line-2" data-en="APP DEVELOPER" data-id="PENGEMBANG APP">APP DEVELOPER</span>
+                </h1>
+
+                <div class="hero-bottom-row">
+                    <div class="hero-text-col">
+                        <p class="hero-lead" data-en="I build the apps you download on your iPhone or Android phone, and the websites you open in your browser. Fast, secure and easy to use." data-id="Saya membangun aplikasi yang Anda unduh di ponsel iPhone atau Android Anda, serta situs web yang Anda buka di peramban Anda. Cepat, aman, dan mudah digunakan.">
+                            I build the apps you download on your iPhone or Android phone, and the websites you open in your browser. Fast, secure and easy to use.
+                        </p>
+
+                        <div class="hero-note">
+                            <span class="check">✓</span>
+                            <span data-en="Security first. Every product is engineered from a cybersecurity standpoint and built to industry security standards." data-id="Keamanan adalah prioritas utama. Setiap produk dirancang dengan mempertimbangkan aspek keamanan siber serta dibangun sesuai dengan standar keamanan industri.">
+                                Security first. Every product is engineered from a cybersecurity standpoint and built to industry security standards.
+                            </span>
+                        </div>
+
+                        <div class="hero-cta">
+                            <a href="#work" class="btn-lime">
+                                <span data-en="SEE MY WORK" data-id="LIHAT KARYA">SEE MY WORK</span>
+                                <span>↗</span>
+                            </a>
+                            <a href="#contact" class="btn-ghost" data-en="START A PROJECT" data-id="MULAI PROYEK">START A PROJECT</a>
+                        </div>
+                    </div>
+
+                    <!-- Dotted Globe / Node Radar Card -->
+                    <div class="globe-panel">
+                        <div class="globe-caption">
+                            <span class="mono">TAP TO CONNECT WITH ME</span>
+                            <a href="https://github.com" target="_blank" rel="noreferrer" class="globe-chip">
+                                <span class="dot"></span>
+                                <span>See my code on GitHub ↗</span>
+                            </a>
+                        </div>
+                        <canvas id="globeCanvas" width="560" height="420" aria-label="Interactive dotted globe"></canvas>
+                        <a href="#work" class="globe-pin">
+                            <span class="pulse"></span>
+                            <span>MAPS-ASB · PT Metro Pearl Indonesia</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MARQUEE ==================== -->
+        <div class="marquee">
+            <div class="marquee-track">
+                <span>KOTLIN ANDROID</span><b>✦</b>
+                <span>FLUTTER &amp; DART</span><b>✦</b>
+                <span>SUPABASE</span><b>✦</b>
+                <span>ROOM DB</span><b>✦</b>
+                <span>ESP32 &amp; NODEMCU</span><b>✦</b>
+                <span>BLYNK CLOUD</span><b>✦</b>
+                <span>PYTHON OPENCV</span><b>✦</b>
+                <span>MEDIAPIPE</span><b>✦</b>
+                <span>KOTLIN ANDROID</span><b>✦</b>
+                <span>FLUTTER &amp; DART</span><b>✦</b>
+                <span>SUPABASE</span><b>✦</b>
+                <span>ROOM DB</span><b>✦</b>
+                <span>ESP32 &amp; NODEMCU</span><b>✦</b>
+                <span>BLYNK CLOUD</span><b>✦</b>
+                <span>PYTHON OPENCV</span><b>✦</b>
+                <span>MEDIAPIPE</span><b>✦</b>
+            </div>
+        </div>
+
+        <!-- ==================== ABOUT ==================== -->
+        <section id="about" class="section about-section">
+            <div class="sec-head">
+                <span class="mono accent">(01) / ABOUT</span>
+                <span class="mono muted">DESIGN-LED ENGINEERING</span>
+            </div>
+
+            <p class="about-statement" data-en="I'm David Surya, an Informatics Engineering student &amp; app developer based in Purwakarta. Across mobile, IoT, and web builds, I focus on engineering clean, reliable products from the ground up. That discipline shapes how I ship software today." data-id="Saya David Surya, mahasiswa Teknik Informatika &amp; pengembang aplikasi di Purwakarta. Di proyek mobile, IoT, dan web, saya fokus membangun produk yang rapi dan andal. Disiplin itu membentuk cara saya merilis perangkat lunak hari ini.">
+                I'm David Surya, an Informatics Engineering student &amp; app developer based in Purwakarta. <span class="about-dim">Across mobile, IoT, and web builds, I focus on engineering clean, reliable products from the ground up. That discipline shapes how I ship software today.</span>
+            </p>
+
+            <div class="about-split">
+    <div class="about-photo-box">
+        <img src="assets/profile.jpeg" alt="David Surya Dermawan">
+        <div class="about-photo-meta">
+            <span class="mono">DAVID / STT WASTUKANCANA</span>
+            <span class="mono muted">PURWAKARTA, ID</span>
+        </div>
+    </div>
+
+                <div class="about-right">
+                    <p class="about-bio" data-en="I'm a builder who loves solving real operational problems with focus, detail, and on-time execution. From KP field deployments like MAPS-ASB at PT Metro Pearl Indonesia to embedded prototypes, every interface is engineered with security and clarity in mind." data-id="Saya builder yang suka menyelesaikan masalah operasional nyata dengan fokus, detail, dan eksekusi tepat waktu. Dari deployment KP seperti MAPS-ASB di PT Metro Pearl Indonesia hingga prototipe embedded, setiap antarmuka dirancang dengan keamanan dan kejelasan.">
+                        I'm a builder who loves solving real operational problems with focus, detail, and on-time execution. From KP field deployments like MAPS-ASB at PT Metro Pearl Indonesia to embedded prototypes, every interface is engineered with security and clarity in mind.
+                    </p>
+
+                    <a href="#experience" class="about-more-btn">
+                        <span data-en="MORE ABOUT ME" data-id="TENTANG SAYA">MORE ABOUT ME</span>
+                        <span>↗</span>
+                    </a>
+
+                    <div class="about-stats">
+                        <div class="stat-cell">
+                            <div class="stat-num">3<span class="accent">+</span></div>
+                            <div class="stat-label" data-en="YEARS IN SOFTWARE &amp; LABS" data-id="TAHUN DI SOFTWARE &amp; LAB">YEARS IN SOFTWARE &amp; LABS</div>
+                        </div>
+                        <div class="stat-cell">
+                            <div class="stat-num">04<span class="accent">+</span></div>
+                            <div class="stat-label" data-en="CORE APPS &amp; SYSTEMS SHIPPED" data-id="APLIKASI &amp; SISTEM UTAMA">CORE APPS &amp; SYSTEMS SHIPPED</div>
+                        </div>
+                        <div class="stat-cell">
+                            <div class="stat-num">3</div>
+                            <div class="stat-label" data-en="DOMAINS: MOBILE, IOT &amp; WEB" data-id="RANAH: MOBILE, IOT &amp; WEB">DOMAINS: MOBILE, IOT &amp; WEB</div>
+                        </div>
+                        <div class="stat-cell">
+                            <div class="stat-num"><span class="accent">&lt;</span>24H</div>
+                            <div class="stat-label" data-en="TYPICAL RESPONSE TIME" data-id="WAKTU RESPONS RATA-RATA">TYPICAL RESPONSE TIME</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== EXPERIENCE ==================== -->
+        <section id="experience" class="section exp-showcase">
+            <div class="sec-head">
+                <span class="mono accent">(02) / WHAT I DO</span>
+                <span class="mono muted">KP · LABS · SECURITY</span>
+            </div>
+
+            <h2 class="exp-hero-title">
+                <span>ONE ENGINEER,</span>
+                <span>EVERY <em>screen.</em></span>
+            </h2>
+
+            <div class="exp-rows">
+                <a href="#work" class="exp-band exp-band--lime">
+                    <span class="exp-idx">01</span>
+                    <h3 class="exp-role">KP ASSEMBLY<br><span>MAPS-ASB</span></h3>
+                    <div class="exp-body">
+                        <p data-en="Completed Kerja Praktik at PT Metro Pearl Indonesia (Departemen Assembly), building MAPS-ASB in Kotlin &amp; Supabase to digitalize PO targets, line-stop logs, and RBAC." data-id="Menyelesaikan Kerja Praktik di PT Metro Pearl Indonesia (Departemen Assembly), membangun MAPS-ASB dengan Kotlin &amp; Supabase untuk mendigitalkan target PO, log line-stop, dan RBAC.">
+                            Completed Kerja Praktik at PT Metro Pearl Indonesia (Departemen Assembly), building MAPS-ASB in Kotlin &amp; Supabase to digitalize PO targets, line-stop logs, and RBAC.
+                        </p>
+                        <div class="exp-tags">
+                            <span>KOTLIN &amp; SUPABASE</span>
+                            <span>PO &amp; LINE-STOP LOGS</span>
+                            <span>2026 · PURWAKARTA</span>
+                        </div>
+                    </div>
+                    <span class="exp-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <a href="#work" class="exp-band">
+                    <span class="exp-idx">02</span>
+                    <h3 class="exp-role">ANDROID<br><span>ENGINEERING</span></h3>
+                    <div class="exp-body">
+                        <p data-en="Developing native Android applications in Kotlin with Room database, RecyclerView, MPAndroidChart, and Flutter cross-platform interfaces." data-id="Mengembangkan aplikasi Android native di Kotlin dengan Room database, RecyclerView, MPAndroidChart, serta antarmuka lintas platform Flutter.">
+                            Developing native Android applications in Kotlin with Room database, RecyclerView, MPAndroidChart, and Flutter cross-platform interfaces.
+                        </p>
+                        <div class="exp-tags">
+                            <span>ROOM &amp; MPANDROIDCHART</span>
+                            <span>FLUTTER &amp; DART</span>
+                            <span>OFFLINE-FIRST</span>
+                        </div>
+                    </div>
+                    <span class="exp-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a href="#contact" class="exp-band">
+                    <span class="exp-idx">03</span>
+                    <h3 class="exp-role">DATA SECURITY<br><span>OBSERVATION</span></h3>
+                    <div class="exp-body">
+                        <p data-en="Conducted on-site field observation at Lazatto Office Purwakarta and administered Linux/Windows Server VMs (Netplan, DNS, Samba, ADDS)." data-id="Melakukan observasi lapangan di Lazatto Office Purwakarta serta mengelola VM Linux/Windows Server (Netplan, DNS, Samba, ADDS).">
+                            Conducted on-site field observation at Lazatto Office Purwakarta and administered Linux/Windows Server VMs (Netplan, DNS, Samba, ADDS).
+                        </p>
+                        <div class="exp-tags">
+                            <span>LAZATTO PURWAKARTA</span>
+                            <span>LINUX &amp; ADDS LABS</span>
+                            <span>2026 REPORT</span>
+                        </div>
+                    </div>
+                    <span class="exp-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a href="#about" class="exp-band">
+                    <span class="exp-idx">04</span>
+                    <h3 class="exp-role">IOT &amp; VISION<br><span>SYSTEMS</span></h3>
+                    <div class="exp-body">
+                        <p data-en="Prototyping ESP32/NodeMCU V3 biometric access control with Blynk Cloud alongside OpenCV &amp; MediaPipe computer vision at STT Wastukancana." data-id="Membuat prototipe kontrol akses biometrik ESP32/NodeMCU V3 dengan Blynk Cloud serta computer vision OpenCV &amp; MediaPipe di STT Wastukancana.">
+                            Prototyping ESP32/NodeMCU V3 biometric access control with Blynk Cloud alongside OpenCV &amp; MediaPipe computer vision at STT Wastukancana.
+                        </p>
+                        <div class="exp-tags">
+                            <span>ESP32 &amp; FINGERPRINT</span>
+                            <span>OPENCV &amp; MEDIAPIPE</span>
+                            <span>2023–NOW</span>
+                        </div>
+                    </div>
+                    <span class="exp-arrow" aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ==================== PROMISE ==================== -->
+        <section id="promise" class="section promise-sec">
+            <div class="sec-head">
+                <span class="mono muted">WHAT I PROMISE</span>
+            </div>
+
+            <h2 class="promise-title">
+                <span>I TURN IDEAS</span>
+                <span>INTO <em>apps</em></span>
+                <span class="promise-dim">PEOPLE CAN’T</span>
+                <span class="promise-dim"><em>put down.</em></span>
+            </h2>
+
+            <div class="promise-grid">
+                <div class="promise-card">
+                    <span class="mono accent">01</span>
+                    <h3>SIMPLE TO USE</h3>
+                    <p>Screens anyone can understand the first time they open the app.</p>
+                </div>
+                <div class="promise-card">
+                    <span class="mono accent">02</span>
+                    <h3>FAST EVERYWHERE</h3>
+                    <p>Quick to load and smooth to use on Android, IoT dashboards, and the web.</p>
+                </div>
+                <div class="promise-card">
+                    <span class="mono accent">03</span>
+                    <h3>SECURE BY DEFAULT</h3>
+                    <p>Built from a cybersecurity standpoint, so your users stay protected.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SELECTED WORK ==================== -->
+        <section id="work" class="section work-showcase">
+            <div class="sec-head">
+                <span class="mono muted">(03) / SELECTED WORK</span>
+                <span class="mono muted">FEATURED / 03</span>
+            </div>
+
+            <h2 class="work-hero-title">
+                <span>PRODUCTS</span>
+                <span>IN THE <em>wild.</em></span>
+            </h2>
+            <p class="work-subcopy">
+                Production builds, mobile apps, and hardware/vision labs. Some enterprise logs and internal client screens stay private.
+            </p>
+
+            <div class="case-stack">
+                <!-- 01 / 03 -->
+                <article class="case-card case-card--emerald">
+                    <div class="case-left">
+                        <div class="case-meta-row">
+                            <span class="mono muted">01 / 03</span>
+                            <span class="case-pill">ANDROID · KOTLIN &amp; SUPABASE</span>
+                        </div>
+                        <h3 class="case-title">MAPS-ASB</h3>
+                        <p class="case-tagline">Assembly output monitoring and line-stop tracking.</p>
+                        <p class="case-desc">
+                            Native Android app built during Kerja Praktik at PT Metro Pearl Indonesia to replace manual check-sheets with PO targets, hourly logs, and RBAC.
+                        </p>
+                        <div class="case-actions">
+                            <a href="#experience" class="case-btn case-btn--lime">READ CASE STUDY ↗</a>
+                            <a href="#contact" class="case-btn case-btn--light">REQUEST DEMO</a>
+                        </div>
+                        <p class="case-note">
+                            <span class="accent">◎</span> Deployed for <strong>Departemen Assembly</strong> workflow. Test rows reset before handover.
+                        </p>
+                    </div>
+                    <div class="case-visual">
+                        <a href="#contact" class="case-open-btn">OPEN MAPS-ASB ↗</a>
+                        <div class="mockup-row">
+                            <div class="phone-frame">
+                                <span class="mono">PO TARGET</span>
+                                <strong>1,240 / hr</strong>
+                                <div class="mini-bar"><i style="width:82%"></i></div>
+                                <small>Line A · Active</small>
+                            </div>
+                            <div class="phone-frame phone-frame--lift">
+                                <span class="mono">RBAC VAULT</span>
+                                <strong>3 Roles</strong>
+                                <div class="mini-bar"><i style="width:100%"></i></div>
+                                <small>Admin · Spv · Mgr</small>
+                            </div>
+                            <div class="phone-frame">
+                                <span class="mono">LINE STOP</span>
+                                <strong>0 Pending</strong>
+                                <div class="mini-bar"><i style="width:45%"></i></div>
+                                <small>Supabase Sync</small>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 02 / 03 -->
+                <article class="case-card case-card--cobalt">
+                    <div class="case-left">
+                        <div class="case-meta-row">
+                            <span class="mono muted">02 / 03</span>
+                            <span class="case-pill">KOTLIN · ROOM &amp; CHARTS</span>
+                        </div>
+                        <h3 class="case-title">MONIQ</h3>
+                        <p class="case-tagline">Your daily cashflow, organized.</p>
+                        <p class="case-desc">
+                            Personal finance Android app with local Room persistence (<code>KategoriDompet</code>, <code>Transaksi</code>, <code>FinanceDao</code>) and MPAndroidChart breakdowns.
+                        </p>
+                        <div class="case-actions">
+                            <a href="#experience" class="case-btn case-btn--lime">READ CASE STUDY ↗</a>
+                            <a href="#contact" class="case-btn case-btn--light">REPO NOTES</a>
+                        </div>
+                        <p class="case-note">
+                            <span class="accent">◎</span> Offline-first local database. Charts render directly from <strong>AppDatabase</strong> queries.
+                        </p>
+                    </div>
+                    <div class="case-visual">
+                        <a href="#contact" class="case-open-btn">OPEN MONIQ ↗</a>
+                        <div class="mockup-row">
+                            <div class="phone-frame">
+                                <span class="mono">WALLETS</span>
+                                <strong>4 Dompet</strong>
+                                <div class="mini-bar"><i style="width:70%"></i></div>
+                                <small>Room Entity</small>
+                            </div>
+                            <div class="phone-frame phone-frame--lift">
+                                <span class="mono">INSIGHT</span>
+                                <strong>-18% Spend</strong>
+                                <div class="mini-bar"><i style="width:64%"></i></div>
+                                <small>MPAndroidChart</small>
+                            </div>
+                            <div class="phone-frame">
+                                <span class="mono">LEDGER</span>
+                                <strong>Instant</strong>
+                                <div class="mini-bar"><i style="width:90%"></i></div>
+                                <small>DAO Transaction</small>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 03 / 03 -->
+                <article class="case-card case-card--graphite">
+                    <div class="case-left">
+                        <div class="case-meta-row">
+                            <span class="mono muted">03 / 03</span>
+                            <span class="case-pill">ESP32 · OPENCV &amp; MEDIAPIPE</span>
+                        </div>
+                        <h3 class="case-title">SMARTDOOR &amp; AR</h3>
+                        <p class="case-tagline">Hardware access meets live vision.</p>
+                        <p class="case-desc">
+                            Biometric ESP32 door lock integrated with Blynk Cloud, solenoid relay, and 16x2 I2C LCD—paired with Python OpenCV/MediaPipe AR experiments.
+                        </p>
+                        <div class="case-actions">
+                            <a href="#experience" class="case-btn case-btn--lime">READ CASE STUDY ↗</a>
+                            <a href="#contact" class="case-btn case-btn--light">LAB SPECS</a>
+                        </div>
+                        <p class="case-note">
+                            <span class="accent">◎</span> Tested on bench &amp; webcam. Includes <strong>spidey_ar.py</strong> and fingerprint relay logs.
+                        </p>
+                    </div>
+                    <div class="case-visual">
+                        <a href="#contact" class="case-open-btn">OPEN LAB ↗</a>
+                        <div class="mockup-row">
+                            <div class="phone-frame">
+                                <span class="mono">BIOMETRIC</span>
+                                <strong>ESP32</strong>
+                                <div class="mini-bar"><i style="width:88%"></i></div>
+                                <small>Blynk + Relay</small>
+                            </div>
+                            <div class="phone-frame phone-frame--lift">
+                                <span class="mono">VISION</span>
+                                <strong>60 FPS</strong>
+                                <div class="mini-bar"><i style="width:76%"></i></div>
+                                <small>MediaPipe AR</small>
+                            </div>
+                            <div class="phone-frame">
+                                <span class="mono">DISPLAY</span>
+                                <strong>16x2 I2C</strong>
+                                <div class="mini-bar"><i style="width:58%"></i></div>
+                                <small>Status Lock</small>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== PROCESS ==================== -->
+        <section id="process" class="section process-sec">
+            <div class="sec-head">
+                <span class="mono muted">(04) / PROCESS</span>
+                <span class="mono muted">STRATEGY TO LAUNCH</span>
+            </div>
+
+            <div class="process-top">
+                <h2 class="process-title">
+                    <span>A CALM,</span>
+                    <span>FOCUSED <em>build.</em></span>
+                </h2>
+                <p class="process-lead" data-en="From strategy to launch, I help teams and operations ship reliable mobile apps, IoT systems, and web tools with clarity and speed." data-id="Dari strategi hingga rilis, saya membantu tim dan operasional membangun aplikasi mobile, sistem IoT, serta web yang jelas dan cepat.">
+                    From strategy to launch, I help teams and operations ship reliable mobile apps, IoT systems, and web tools with clarity and speed.
+                </p>
+            </div>
+
+            <div class="process-grid">
+                <article class="process-card">
+                    <div class="process-card-head">
+                        <span class="process-num">01</span>
+                        <span class="mono muted">STEP</span>
+                    </div>
+                    <h3>DISCOVER</h3>
+                    <p data-en="We map workflows, field constraints, and success metrics so every decision has a clear purpose." data-id="Memetakan alur kerja, kendala lapangan, dan metrik sukses agar tiap keputusan punya tujuan jelas.">
+                        We map workflows, field constraints, and success metrics so every decision has a clear purpose.
+                    </p>
+                </article>
+
+                <article class="process-card">
+                    <div class="process-card-head">
+                        <span class="process-num">02</span>
+                        <span class="mono muted">STEP</span>
+                    </div>
+                    <h3>DESIGN</h3>
+                    <p data-en="Clean, high-contrast interfaces, UML flows, and responsive layouts built for real-world screens." data-id="Antarmuka bersih berkontras tinggi, alur UML, dan layout responsif untuk layar di lapangan.">
+                        Clean, high-contrast interfaces, UML flows, and responsive layouts built for real-world screens.
+                    </p>
+                </article>
+
+                <article class="process-card">
+                    <div class="process-card-head">
+                        <span class="process-num">03</span>
+                        <span class="mono muted">STEP</span>
+                    </div>
+                    <h3>BUILD</h3>
+                    <p data-en="Fast engineering in Kotlin, Supabase, Flutter, and ESP32 with clean data models and pragmatic architecture." data-id="Implementasi cepat di Kotlin, Supabase, Flutter, dan ESP32 dengan model data rapi dan arsitektur matang.">
+                        Fast engineering in Kotlin, Supabase, Flutter, and ESP32 with clean data models and pragmatic architecture.
+                    </p>
+                </article>
+
+                <article class="process-card">
+                    <div class="process-card-head">
+                        <span class="process-num">04</span>
+                        <span class="mono muted">STEP</span>
+                    </div>
+                    <h3>LAUNCH</h3>
+                    <p data-en="End-to-end testing, live verification, and handover documentation so your product is ready to scale." data-id="Pengujian menyeluruh, verifikasi langsung, dan dokumentasi serah terima agar siap berkembang.">
+                        End-to-end testing, live verification, and handover documentation so your product is ready to scale.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== TOOLS ==================== -->
+        <section id="tools" class="section tools-sec">
+            <div class="sec-head">
+                <span class="mono muted">(05) / STACK</span>
+                <span class="mono muted">MOBILE · CLOUD · IOT</span>
+            </div>
+
+            <div class="tools-layout">
+                <div class="tools-copy">
+                    <h2 class="tools-title">
+                        <span>TOOLS I</span>
+                        <span><em>work with.</em></span>
+                    </h2>
+                    <p class="tools-lead" data-en="A focused set of tools I use to ship fast, reliable products across mobile, IoT, and web." data-id="Rangkaian tools utama yang saya pakai untuk merilis aplikasi mobile, sistem IoT, dan web yang cepat dan rapi.">
+                        A focused set of tools I use to ship fast, reliable products across mobile, IoT, and web.
+                    </p>
+                    <p class="mono muted tools-hint">DRAG THE GLOBE TO SPIN IT</p>
+
+                    <div class="tools-pills" id="toolsPills" aria-label="Tool focus selector"></div>
+                </div>
+
+                <div class="tools-globe-wrap">
+                    <div class="tools-glow" aria-hidden="true"></div>
+                    <canvas id="toolsGlobeCanvas" width="640" height="640" aria-label="Interactive tools sphere"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTACT ==================== -->
+        <section id="contact" class="section contact-sec">
+            <div class="sec-head">
+                <span class="mono muted">(06) / CONTACT</span>
+                <span class="mono contact-status"><i class="dot"></i> ACCEPTING NEW CLIENT WORK</span>
+            </div>
+
+            <h2 class="contact-title">
+                <span>LET'S BUILD</span>
+                <span><em>something</em> GREAT</span>
+            </h2>
+
+            <div class="contact-layout">
+                <div class="contact-info">
+                    <p class="contact-lead" data-en="Share your idea, timeline, and goals. I will respond quickly with a clear plan and next steps." data-id="Ceritakan ide, timeline, dan target proyekmu. Saya akan balas cepat dengan rencana dan langkah berikutnya.">
+                        Share your idea, timeline, and goals. I will respond quickly with a clear plan and next steps.
+                    </p>
+
+                    <div class="contact-email-box">
+                        <span class="mono muted">EMAIL</span>
+                        <a href="mailto:hello@davidsurya.dev" class="contact-email">hello@davidsurya.dev</a>
+                    </div>
+
+                    <div class="contact-actions">
+                        <a href="https://wa.me/6280000000000" target="_blank" rel="noopener noreferrer" class="contact-pill-btn">WHATSAPP ↗</a>
+                        <a href="mailto:hello@davidsurya.dev" class="contact-pill-btn">EMAIL ME ↗</a>
+                    </div>
+
+                    <div class="contact-meta-grid">
+                        <div>
+                            <span class="mono muted">RESPONSE TIME</span>
+                            <strong>Under 24 hours</strong>
+                        </div>
+                        <div>
+                            <span class="mono muted">BASED IN</span>
+                            <strong>Purwakarta, West Java</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="contactForm" class="contact-form-card" novalidate>
+                    <div class="form-grid-2">
+                        <label class="field">
+                            <span class="mono">FULL NAME</span>
+                            <input type="text" name="name" placeholder="Your name" required>
+                        </label>
+                        <label class="field">
+                            <span class="mono">EMAIL</span>
+                            <input type="email" name="email" placeholder="Your email" required>
+                        </label>
+                    </div>
+
+                    <label class="field">
+                        <span class="mono">PHONE (OPTIONAL)</span>
+                        <input type="tel" name="phone" placeholder="Your phone number">
+                    </label>
+
+                    <label class="field">
+                        <span class="mono">MESSAGE</span>
+                        <textarea name="message" rows="4" placeholder="Tell me about your project (or leave empty if your brief is complete)"></textarea>
+                    </label>
+
+                    <div class="brief-box">
+                        <div class="brief-copy">
+                            <strong>Build a clear plan</strong>
+                            <span>Optional guided brief. It is attached to your message automatically.</span>
+                        </div>
+                        <button type="button" id="toggleBriefBtn" class="brief-open-btn" aria-expanded="false">OPEN</button>
+                    </div>
+
+                    <div id="briefPanel" class="brief-panel" hidden>
+                        <div class="brief-chips" id="briefScopeChips">
+                            <button type="button" class="brief-chip is-active" data-scope="Android App (Kotlin)">Android App</button>
+                            <button type="button" class="brief-chip" data-scope="IoT / ESP32 System">IoT / ESP32</button>
+                            <button type="button" class="brief-chip" data-scope="Web / Dashboard">Web / UI</button>
+                            <button type="button" class="brief-chip" data-scope="Vision / Python">Vision / AI</button>
+                        </div>
+                        <div class="form-grid-2">
+                            <label class="field">
+                                <span class="mono">TARGET TIMELINE</span>
+                                <input type="text" id="briefTimeline" placeholder="e.g. 2 - 4 weeks">
+                            </label>
+                            <label class="field">
+                                <span class="mono">MAIN GOAL</span>
+                                <input type="text" id="briefGoal" placeholder="e.g. MVP, thesis, field ops">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="contact-submit-row">
+                        <p class="mono muted">Product strategy, clean UI, and reliable delivery.</p>
+                        <button type="submit" class="send-btn">SEND MESSAGE ↗</button>
+                    </div>
+
+                    <p id="contactFeedback" class="contact-feedback" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+    <!-- ==================== CUSTOM CURSOR ==================== -->
+    <div class="custom-cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="custom-cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+    <script>
+        function updateClock() {
+            const t = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false
+            }).format(new Date());
+            document.getElementById('wibClock').textContent = `PURWAKARTA ${t} WIB`;
+        }
+        updateClock();
+        setInterval(updateClock, 30000);
+
+        function setLanguage(lang) {
+            document.getElementById('btn-id').classList.toggle('active', lang === 'id');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.textContent = lang === 'id' ? el.getAttribute('data-id') : el.getAttribute('data-en');
+            });
+        }
+
+        function toggleMenu() {
+            document.getElementById('menuOverlay').classList.toggle('open');
+            const inp = document.getElementById('searchInput');
+            if (document.getElementById('menuOverlay').classList.contains('open')) setTimeout(() => inp.focus(), 60);
+        }
+        function toggleSummary() {
+            document.getElementById('summaryOverlay').classList.toggle('open');
+        }
+        function closeOnBackdrop(e, id) {
+            if (e.target.id === id) document.getElementById(id).classList.remove('open');
+        }
+        document.addEventListener('keydown', e => {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); toggleMenu(); }
+            if (e.key === 'Escape') {
+                document.getElementById('menuOverlay').classList.remove('open');
+                document.getElementById('summaryOverlay').classList.remove('open');
+            }
+        });
+
+        function filterCards() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('#searchResults .res-item').forEach(item => {
+                item.style.display = item.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
+            });
+        }
+
+        function sendMail(e) {
+            e.preventDefault();
+            const name = document.getElementById('fName').value.trim();
+            const msg = document.getElementById('fMsg').value.trim();
+            window.location.href = `mailto:david@example.com?subject=${encodeURIComponent('Inquiry from ' + name)}&body=${encodeURIComponent(msg)}`;
+        }
+
+        // Dotted Globe Canvas (large, sharp, interactive drag)
+        (function () {
+            const canvas = document.getElementById('globeCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const logicalW = 560, logicalH = 420;
+            canvas.width = logicalW * dpr;
+            canvas.height = logicalH * dpr;
+            ctx.scale(dpr, dpr);
+
+            let angle = 0.7;
+            let dragging = false;
+            let lastX = 0;
+
+            canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; });
+            window.addEventListener('pointerup', () => { dragging = false; });
+            window.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                angle += (e.clientX - lastX) * 0.45;
+                lastX = e.clientX;
+            });
+
+            const dots = [];
+            for (let lat = -76; lat <= 76; lat += 6.5) {
+                for (let lon = -180; lon < 180; lon += 7.5) {
+                    if ((Math.sin(lat * 0.085) + Math.cos(lon * 0.065)) > -0.32) dots.push({ lat, lon });
+                }
+            }
+
+            function draw() {
+                const cx = logicalW * 0.62;
+                const cy = logicalH * 1.08;
+                const r = logicalW * 0.68;
+                ctx.clearRect(0, 0, logicalW, logicalH);
+
+                const grad = ctx.createRadialGradient(cx, cy - r * 0.55, 16, cx, cy - r * 0.25, r * 1.05);
+                grad.addColorStop(0, 'rgba(168, 245, 36, 0.22)');
+                grad.addColorStop(0.55, 'rgba(168, 245, 36, 0.06)');
+                grad.addColorStop(1, 'rgba(5, 8, 6, 0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath(); ctx.arc(cx, cy, r * 1.05, 0, Math.PI * 2); ctx.fill();
+
+                dots.forEach(d => {
+                    const phi = (90 - d.lat) * Math.PI / 180;
+                    const theta = (d.lon + angle) * Math.PI / 180;
+                    const x = r * Math.sin(phi) * Math.cos(theta);
+                    const y = r * Math.cos(phi);
+                    const z = r * Math.sin(phi) * Math.sin(theta);
+                    if (z > -25) {
+                        const depth = Math.max(0.18, Math.min(0.92, (z + r) / (r * 1.85)));
+                        ctx.fillStyle = z > 55 ? `rgba(218, 255, 120, ${depth})` : `rgba(168, 245, 36, ${depth * 0.65})`;
+                        ctx.beginPath();
+                        ctx.arc(cx + x, cy - y, z > 55 ? 2.3 : 1.7, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+
+                if (!dragging) angle += 0.14;
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        // Custom Cursor (dot + smooth trailing ring)
+        (function () {
+            if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+            const dot = document.getElementById('cursorDot');
+            const ring = document.getElementById('cursorRing');
+            if (!dot || !ring) return;
+
+            let mouseX = -100, mouseY = -100;
+            let ringX = -100, ringY = -100;
+            let visible = false;
+
+            const hoverSelector = 'a, button, input, textarea, .card, .globe-panel, .avail-pill, .menu-btn, .talk-btn, .terminal-fab, .globe-chip, .globe-pin';
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+
+                if (!visible) {
+                    ringX = mouseX;
+                    ringY = mouseY;
+                    dot.style.opacity = '1';
+                    ring.style.opacity = '1';
+                    visible = true;
+                }
+            }, { passive: true });
+
+            document.addEventListener('mouseleave', () => {
+                visible = false;
+                dot.style.opacity = '0';
+                ring.style.opacity = '0';
+            });
+
+            document.addEventListener('mouseover', (e) => {
+                if (e.target.closest(hoverSelector)) {
+                    ring.classList.add('is-hover');
+                    dot.classList.add('is-hover');
+                }
+            });
+
+            document.addEventListener('mouseout', (e) => {
+                if (e.target.closest(hoverSelector)) {
+                    ring.classList.remove('is-hover');
+                    dot.classList.remove('is-hover');
+                }
+            });
+
+            window.addEventListener('mousedown', () => ring.classList.add('is-down'));
+            window.addEventListener('mouseup', () => ring.classList.remove('is-down'));
+
+            function animateRing() {
+                ringX += (mouseX - ringX) * 0.14;
+                ringY += (mouseY - ringY) * 0.14;
+                ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+                requestAnimationFrame(animateRing);
+            }
+            animateRing();
+        })();
+    </script>
+    <script src="tools-globe.js"></script>
+        <script src="contact-brief.js"></script>
+        <script src="reveal.js"></script>
+</body>
+</html>
